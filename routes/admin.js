@@ -429,4 +429,12 @@ r.put('/users/:id', admin, async (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- demo data (Safety Simplified's own login only) ----------
+const demo = require('../lib/demo');
+const isMaster = req => !!process.env.MASTER_EMAIL && req.user.email === process.env.MASTER_EMAIL.trim().toLowerCase();
+const master = [admin, (req, res, next) => (isMaster(req) ? next() : res.status(403).json({ error: 'Only Safety Simplified can do this.' }))];
+r.get('/demo', admin, async (req, res) => res.json({ allowed: isMaster(req), loaded: await demo.loaded() }));
+r.post('/demo/load', master, async (req, res) => res.json(await demo.load()));
+r.post('/demo/remove', master, async (req, res) => res.json(await demo.remove()));
+
 module.exports = r;

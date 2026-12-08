@@ -617,7 +617,18 @@
         <button class="btn" id="add">Add user</button></div>
       <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody>
         ${d.rows.map(u => `<tr><td><b>${esc(u.name)}</b>${u.active ? '' : ' <span class="pill grey">disabled</span>'}</td><td>${esc(u.email)}</td><td>${roleName[u.role]}</td>
-          <td><button class="btn small quiet" data-u="${u.id}">Edit</button></td></tr>`).join('')}</tbody></table></div>`);
+          <td><button class="btn small quiet" data-u="${u.id}">Edit</button></td></tr>`).join('')}</tbody></table></div><div id="demo"></div>`);
+    // Demo data: only Safety Simplified's own login sees this.
+    api('/demo').then(dm => {
+      const box = document.getElementById('demo'); if (!dm.allowed || !box) return;
+      box.innerHTML = `<div class="card" style="margin-top:1.5rem"><h3>Demo data</h3>
+        <p class="muted">${dm.loaded ? 'Three demo sites, eight subcontractors, their operatives, RAMS and three weeks of sign-ins are loaded. The demo operatives sign in and out each weekday so the portal looks in use. Removing it leaves anything real untouched.' : 'Loads three demo sites with subcontractors, operatives, RAMS and sign-ins for showing the portal. It can be removed again in one go.'}</p>
+        <button class="btn ${dm.loaded ? 'danger' : ''}" id="demoGo">${dm.loaded ? 'Remove demo data' : 'Load demo data'}</button></div>`;
+      document.getElementById('demoGo').onclick = async e => {
+        e.target.disabled = true;
+        try { await api(dm.loaded ? '/demo/remove' : '/demo/load', { body: {} }); users(); } catch (err) { toast(err.message); e.target.disabled = false; }
+      };
+    }).catch(() => {});
     document.getElementById('add').onclick = () => {
       openDlg('Add user', `<div class="field"><label>Name</label><input id="n"></div><div class="field"><label>Email</label><input id="e" type="email"></div>
         <div class="field"><label>Role</label><select id="r"><option value="manager">Manager</option><option value="viewer">View only</option><option value="admin">Admin</option></select></div>

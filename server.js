@@ -3,6 +3,7 @@ const express = require('express');
 const path = require('path');
 const { q, migrate } = require('./lib/db');
 const { loadSecret, seedMaster } = require('./lib/auth');
+const demo = require('./lib/demo');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -43,8 +44,10 @@ async function autoClose() {
   await migrate();
   await loadSecret();
   await seedMaster();
+  await demo.boot().catch(e => console.error('demo data failed', e.message));
   await autoClose();
-  setInterval(autoClose, 10 * 60 * 1000);
+  // The demo operatives are signed out first, so the midnight close only ever flags real people.
+  setInterval(() => demo.tick().catch(e => console.error('demo tick failed', e.message)).then(autoClose), 10 * 60 * 1000);
   const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`Oakmere site portal listening on ${port}`));
 })().catch(e => { console.error('Startup failed:', e); process.exit(1); });
