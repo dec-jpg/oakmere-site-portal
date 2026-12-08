@@ -73,7 +73,7 @@
     clearInterval(refreshTimer);
     const s = state || await api('/api/auth/state');
     if (s.needsSetup) {
-      root.innerHTML = `<div class="login-wrap"><div class="login-card"><img src="/logo.svg" alt="Oakmere">
+      root.innerHTML = `<div class="login-wrap"><div class="login-card"><img src="/logo.svg" alt="Oakmere Homes">
         <h1>Set up the portal</h1>
         ${s.setupEnabled ? `<p class="muted">Create the first admin account. You can add everyone else from inside the portal.</p>
           <div id="msg"></div>
@@ -93,7 +93,7 @@
       };
       return;
     }
-    root.innerHTML = `<div class="login-wrap"><div class="login-card"><img src="/logo.svg" alt="Oakmere">
+    root.innerHTML = `<div class="login-wrap"><div class="login-card"><img src="/logo.svg" alt="Oakmere Homes">
       <h1>Log in</h1><div id="msg"></div>
       <div class="field"><label for="e">Email</label><input id="e" type="email" autocomplete="username"></div>
       <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password"></div>
@@ -115,7 +115,7 @@
 
   function shell() {
     root.innerHTML = `<div class="ad-shell"><nav class="ad-nav" aria-label="Main">
-      <img src="/logo.svg" alt="Oakmere">
+      <img src="/logo.svg" alt="Oakmere Homes">
       ${NAV.filter(n => !n[2] || me.role === 'admin').map(([k, l]) => `<a href="#/${k}" data-nav="${k}">${l}<span class="count hidden" data-count="${k}"></span></a>`).join('')}
       <div class="foot"><b>${esc(me.name)}</b><span>${esc(me.role === 'admin' ? 'Admin' : me.role === 'viewer' ? 'View only' : 'Manager')}</span><br>
         <button id="pw">Change password</button><button id="lo">Log out</button></div>

@@ -10,9 +10,11 @@ Node.js / Express / PostgreSQL, hosted on Railway. Starts completely empty.
 3. In the same project: New > Database > PostgreSQL.
 4. On the portal service, Variables:
    - `DATABASE_URL` = `${{Postgres.DATABASE_URL}}`
-   - `SETUP_KEY` = any long phrase (used once to create the first admin)
+   - `MASTER_EMAIL` and `MASTER_PASSWORD` = Safety Simplified's own admin login, the same on every portal (created and kept in step on every start)
+   - `TRESOR_KEY` = the shared key that lets the Tresor dashboard read this portal's summary (`/api/tresor/summary`, read only)
+   - `SETUP_KEY` = only needed if the master login is not set (used once to create the first admin)
    - `NODE_ENV` = `production`
-   - `PUBLIC_URL` = the final address, for example `https://oakmere.safety-simplified.com` (optional; used in QR codes and kiosk links)
+   - `PUBLIC_URL` = the final address, `https://oakmere.tresorhq.com` (optional; used in QR codes and kiosk links)
 5. Settings > Networking > Generate Domain.
 6. Open `/admin`, enter the setup key and create the first admin account.
 

@@ -110,7 +110,7 @@ r.get('/sites/:id/poster', view, async (req, res) => {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   res.type('html').send(`<!doctype html><html><head><meta charset="utf-8"><title>Sign in: ${esc(s.name)}</title>
   <link rel="stylesheet" href="/style.css"></head><body class="poster">
-  <div class="poster-sheet"><img src="/logo.svg" alt="Oakmere" class="poster-logo">
+  <div class="poster-sheet"><img src="/logo.svg" alt="Oakmere Homes" class="poster-logo">
   <h1>Sign in and out here</h1><p class="poster-site">${esc(s.name)}</p><div class="poster-qr">${svg}</div>
   <p>Scan with your phone camera every time you arrive and leave.</p><p class="poster-url">${esc(url)}</p>
   <p class="poster-small">First time on site? The scan takes you through the induction.</p></div>

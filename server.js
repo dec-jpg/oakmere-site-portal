@@ -2,7 +2,7 @@
 const express = require('express');
 const path = require('path');
 const { q, migrate } = require('./lib/db');
-const { loadSecret } = require('./lib/auth');
+const { loadSecret, seedMaster } = require('./lib/auth');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -13,6 +13,7 @@ app.get('/healthz', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/p', require('./routes/public'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/tresor', require('./routes/tresor')); // Safety Simplified's Tresor dashboard feed (read only, keyed)
 
 const pub = path.join(__dirname, 'public');
 app.use(express.static(pub, { index: false, maxAge: '1h' }));
@@ -41,6 +42,7 @@ async function autoClose() {
 (async () => {
   await migrate();
   await loadSecret();
+  await seedMaster();
   await autoClose();
   setInterval(autoClose, 10 * 60 * 1000);
   const port = process.env.PORT || 3000;
